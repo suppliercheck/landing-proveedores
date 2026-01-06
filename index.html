@@ -1,262 +1,266 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>SupplierCheck · Validación independiente de proveedores</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>SupplierCheck | Independent Supplier Evaluation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Fuente -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-    <style>
-        :root {
-            --azul-oscuro: #0b1320;
-            --azul-profundo: #111827;
-            --gris-texto: #374151;
-            --gris-suave: #6b7280;
-            --fondo-claro: #f8fafc;
-            --acento: #1f4fd8;
-        }
+<!-- Font Awesome Icons -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
 
-        * {
-            box-sizing: border-box;
-        }
+<!-- AOS Animate On Scroll -->
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
 
-        body {
-            margin: 0;
-            font-family: 'Inter', sans-serif;
-            background-color: var(--fondo-claro);
-            color: var(--gris-texto);
-            line-height: 1.65;
-        }
+<style>
+:root{
+  --primary:#1F3BB3;
+  --dark:#0F172A;
+  --bg:#F5F7FA;
+  --white:#ffffff;
+  --muted:#64748B;
+}
 
-        .contenedor {
-            max-width: 1080px;
-            margin: auto;
-            padding: 0 24px;
-        }
+*{box-sizing:border-box;margin:0;padding:0}
 
-        /* HEADER */
-        header {
-            background-color: var(--azul-oscuro);
-            color: #ffffff;
-            padding: 22px 0;
-        }
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--dark);
+  line-height:1.65;
+}
 
-        .brand {
-            font-weight: 600;
-            font-size: 18px;
-            letter-spacing: 0.5px;
-        }
+nav{
+  background:#0F1E46;
+  color:white;
+  padding:18px 0;
+}
 
-        /* HERO */
-        .hero {
-            background: linear-gradient(180deg, var(--azul-oscuro), var(--azul-profundo));
-            color: #ffffff;
-            padding: 100px 0 90px;
-        }
+.nav-container{
+  max-width:1180px;
+  margin:auto;
+  padding:0 28px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
 
-        .hero h1 {
-            font-size: 44px;
-            font-weight: 600;
-            max-width: 760px;
-            margin-bottom: 24px;
-        }
+.logo{
+  font-weight:600;
+  font-size:22px;
+}
 
-        .hero p {
-            font-size: 18px;
-            max-width: 700px;
-            color: #d1d5db;
-        }
+.lang-switch button{
+  background:transparent;
+  border:1px solid rgba(255,255,255,.3);
+  color:white;
+  padding:6px 12px;
+  margin-left:8px;
+  border-radius:6px;
+  cursor:pointer;
+}
 
-        .hero .nota {
-            margin-top: 28px;
-            font-size: 14px;
-            color: #9ca3af;
-        }
+.lang-switch button:hover{
+  background:white;
+  color:#0F1E46;
+}
 
-        /* SECCIONES */
-        section {
-            padding: 90px 0;
-        }
+.hero{
+  background:
+  linear-gradient(rgba(15,30,70,.8),rgba(15,30,70,.9)),
+  url("https://images.unsplash.com/photo-1521737604893-d14cc237f11d");
+  background-size:cover;
+  background-position:center;
+  color:white;
+  padding:140px 20px 120px;
+  text-align:center;
+}
 
-        section h2 {
-            font-size: 30px;
-            font-weight: 600;
-            margin-bottom: 18px;
-            color: #111827;
-        }
+.hero h1{
+  font-size:48px;
+  max-width:900px;
+  margin:auto;
+  font-weight:700;
+}
 
-        section p {
-            max-width: 820px;
-            margin-bottom: 18px;
-        }
+.hero p{
+  font-size:20px;
+  margin-top:20px;
+  color:#E5E7EB;
+  max-width:750px;
+  margin-inline:auto;
+}
 
-        /* CAJAS */
-        .caja {
-            background-color: #ffffff;
-            padding: 40px;
-            border-radius: 14px;
-            box-shadow: 0 25px 60px rgba(0,0,0,0.06);
-            margin-top: 40px;
-        }
+.buttons a{
+  display:inline-block;
+  margin:30px 10px 0;
+  padding:16px 34px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:500;
+}
 
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 30px;
-            margin-top: 40px;
-        }
+.btn-primary{
+  background:var(--primary);
+  color:white;
+}
 
-        .item {
-            border-left: 3px solid var(--acento);
-            padding-left: 18px;
-        }
+.btn-secondary{
+  border:2px solid white;
+  color:white;
+}
 
-        .item h3 {
-            font-size: 18px;
-            margin-bottom: 8px;
-            color: #111827;
-        }
+section{
+  padding:100px 20px;
+}
 
-        /* HONORARIOS */
-        .honorarios {
-            background-color: var(--azul-profundo);
-            color: #ffffff;
-            border-radius: 16px;
-        }
+.container{
+  max-width:1100px;
+  margin:auto;
+}
 
-        .honorarios h2 {
-            color: #ffffff;
-        }
+h2{
+  text-align:center;
+  font-size:36px;
+  margin-bottom:24px;
+}
 
-        .precio {
-            font-size: 34px;
-            font-weight: 600;
-            margin: 20px 0;
-        }
+.features{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:40px;
+  margin-top:60px;
+}
 
-        /* CTA */
-        .cta {
-            text-align: center;
-            padding: 80px 20px;
-        }
+.feature{
+  background:white;
+  padding:36px;
+  border-radius:16px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,.08);
+}
 
-        .cta a {
-            display: inline-block;
-            background-color: var(--acento);
-            color: #ffffff;
-            padding: 18px 40px;
-            border-radius: 10px;
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 16px;
-        }
+.feature i{
+  font-size:36px;
+  color:var(--primary);
+  margin-bottom:18px;
+}
 
-        .cta a:hover {
-            background-color: #173bb5;
-        }
+.pricing{
+  background:#0F1E46;
+  color:white;
+  border-radius:20px;
+  padding:70px;
+  text-align:center;
+}
 
-        /* FOOTER */
-        footer {
-            background-color: #0b1320;
-            color: #9ca3af;
-            text-align: center;
-            padding: 40px 20px;
-            font-size: 14px;
-        }
-    </style>
+.price{
+  font-size:46px;
+  margin:24px 0;
+}
+
+footer{
+  background:#0F1E46;
+  color:#94A3B8;
+  padding:50px;
+  text-align:center;
+}
+
+.lang{display:none}
+.lang.active{display:block}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+  AOS.init({duration:900,once:true,easing:"ease-out-cubic"});
+});
+
+function switchLang(lang){
+  document.querySelectorAll('.lang').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.lang-'+lang).forEach(el=>el.classList.add('active'));
+}
+</script>
 </head>
 
 <body>
 
-<header>
-    <div class="contenedor">
-        <div class="brand">SUPPLIERCHECK</div>
+<nav>
+  <div class="nav-container">
+    <div class="logo">SUPPLIERCHECK</div>
+    <div class="lang-switch">
+      <button onclick="switchLang('es')">ES</button>
+      <button onclick="switchLang('en')">EN</button>
     </div>
-</header>
+  </div>
+</nav>
 
-<section class="hero">
-    <div class="contenedor">
-        <h1>Decisiones informadas antes de comprometer recursos con un proveedor</h1>
-        <p>
-            Evaluación independiente de proveedores para reducir riesgos operativos,
-            financieros y comerciales antes de contratar.
-        </p>
-        <div class="nota">
-            Servicio orientado a empresas, pymes y profesionales que toman decisiones críticas.
-        </div>
+<section class="hero" data-aos="fade-up">
+  <div class="lang lang-es active">
+    <h1>Evaluación independiente de proveedores basada en criterio profesional</h1>
+    <p>Apoyo a decisiones empresarias críticas donde el proveedor elegido impacta en resultados, riesgos y continuidad operativa.</p>
+    <div class="buttons">
+      <a class="btn-primary" href="mailto:consultas@suppliercheck.com">Solicitar evaluación</a>
+      <a class="btn-secondary" href="#servicio">Cómo funciona</a>
     </div>
+  </div>
+
+  <div class="lang lang-en">
+    <h1>Independent supplier evaluation based on professional judgment</h1>
+    <p>Decision support for business situations where supplier choice affects risk, performance and continuity.</p>
+    <div class="buttons">
+      <a class="btn-primary" href="mailto:consultas@suppliercheck.com">Request evaluation</a>
+      <a class="btn-secondary" href="#servicio">How it works</a>
+    </div>
+  </div>
+</section>
+
+<section id="servicio">
+<div class="container">
+<h2 data-aos="fade-up">Cómo se realiza la evaluación</h2>
+
+<div class="features">
+  <div class="feature" data-aos="fade-up" data-aos-delay="0">
+    <i class="fas fa-search"></i>
+    <h3>Análisis de antecedentes</h3>
+    <p>Revisión contextual de consistencia, señales de alerta y credibilidad.</p>
+  </div>
+
+  <div class="feature" data-aos="fade-up" data-aos-delay="100">
+    <i class="fas fa-exclamation-triangle"></i>
+    <h3>Evaluación de riesgos</h3>
+    <p>Identificación de riesgos comerciales, operativos y financieros.</p>
+  </div>
+
+  <div class="feature" data-aos="fade-up" data-aos-delay="200">
+    <i class="fas fa-chart-line"></i>
+    <h3>Comparación de mercado</h3>
+    <p>Validación frente a alternativas razonables cuando corresponde.</p>
+  </div>
+
+  <div class="feature" data-aos="fade-up" data-aos-delay="300">
+    <i class="fas fa-check-circle"></i>
+    <h3>Conclusión profesional</h3>
+    <p>Recomendación clara para decisión go / no-go.</p>
+  </div>
+</div>
+</div>
 </section>
 
 <section>
-    <div class="contenedor">
-        <h2>El riesgo silencioso</h2>
-        <p>
-            La mayoría de los problemas con proveedores no surgen por mala fe,
-            sino por decisiones tomadas con información incompleta o mal interpretada.
-        </p>
-        <p>
-            Un proveedor incorrecto puede generar pérdidas económicas, retrasos operativos
-            y conflictos difíciles de revertir.
-        </p>
-    </div>
-</section>
-
-<section>
-    <div class="contenedor caja">
-        <h2>Qué hace SupplierCheck</h2>
-        <p>
-            Se realiza un análisis objetivo e independiente del proveedor que usted está evaluando,
-            sin intermediación, sin comisiones y sin intereses comerciales cruzados.
-        </p>
-
-        <div class="grid">
-            <div class="item">
-                <h3>Validación general</h3>
-                <p>Revisión de antecedentes, consistencia y señales de alerta.</p>
-            </div>
-
-            <div class="item">
-                <h3>Análisis comparativo</h3>
-                <p>Contraste con alternativas razonables disponibles.</p>
-            </div>
-
-            <div class="item">
-                <h3>Evaluación de riesgos</h3>
-                <p>Identificación de riesgos operativos, comerciales y contractuales.</p>
-            </div>
-
-            <div class="item">
-                <h3>Recomendación final</h3>
-                <p>Conclusión clara, argumentada y accionable.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section>
-    <div class="contenedor caja honorarios">
-        <h2>Honorarios del servicio</h2>
-        <div class="precio">USD 120</div>
-        <p>
-            Informe profesional entregado en un plazo máximo de 72 horas.
-            El costo es marginal frente al impacto de una decisión incorrecta.
-        </p>
-    </div>
-</section>
-
-<section class="cta">
-    <a href="mailto:consultas@suppliercheck.com">
-        Solicitar evaluación independiente
-    </a>
-    <p style="margin-top:18px; color:#6b7280;">
-        Se responderá con los pasos siguientes y el alcance específico del análisis.
-    </p>
+<div class="container">
+<div class="pricing" data-aos="zoom-in">
+<h2>Honorarios</h2>
+<div class="price">USD 120</div>
+<p>Informe independiente · Entrega típica en 72 horas</p>
+</div>
+</div>
 </section>
 
 <footer>
-    SupplierCheck · Validación independiente de proveedores · Uso profesional
+SupplierCheck · Independent Supplier Evaluation · Professional Use
 </footer>
 
 </body>
