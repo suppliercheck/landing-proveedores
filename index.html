@@ -2,24 +2,19 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>SupplierCheck | Independent Supplier Evaluation</title>
+<title>SupplierCheck | Independent Supplier Due Diligence</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- Google Font -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-<!-- Font Awesome Icons -->
-<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
-
-<!-- AOS Animate On Scroll -->
 <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
 
 <style>
 :root{
-  --primary:#1F3BB3;
-  --dark:#0F172A;
-  --bg:#F5F7FA;
-  --white:#ffffff;
+  --primary:#1E40AF;
+  --secondary:#0F172A;
+  --accent:#2563EB;
+  --bg:#F8FAFC;
+  --white:#FFFFFF;
   --muted:#64748B;
 }
 
@@ -28,92 +23,109 @@
 body{
   font-family:'Inter',sans-serif;
   background:var(--bg);
-  color:var(--dark);
+  color:var(--secondary);
   line-height:1.65;
 }
 
 nav{
-  background:#0F1E46;
-  color:white;
-  padding:18px 0;
+  background:rgba(15,23,42,.95);
+  position:sticky;
+  top:0;
+  z-index:100;
 }
 
 .nav-container{
-  max-width:1180px;
+  max-width:1200px;
   margin:auto;
-  padding:0 28px;
+  padding:18px 28px;
   display:flex;
   justify-content:space-between;
   align-items:center;
 }
 
 .logo{
+  font-size:20px;
   font-weight:600;
-  font-size:22px;
+  letter-spacing:.4px;
+  color:white;
+}
+
+.logo span{
+  color:#60A5FA;
 }
 
 .lang-switch button{
   background:transparent;
-  border:1px solid rgba(255,255,255,.3);
+  border:1px solid rgba(255,255,255,.25);
   color:white;
-  padding:6px 12px;
-  margin-left:8px;
+  padding:6px 14px;
   border-radius:6px;
+  margin-left:8px;
   cursor:pointer;
 }
 
 .lang-switch button:hover{
   background:white;
-  color:#0F1E46;
+  color:var(--secondary);
 }
 
 .hero{
   background:
-  linear-gradient(rgba(15,30,70,.8),rgba(15,30,70,.9)),
-  url("https://images.unsplash.com/photo-1521737604893-d14cc237f11d");
+  linear-gradient(rgba(15,23,42,.78),rgba(15,23,42,.85)),
+  url("https://images.unsplash.com/photo-1552664730-d307ca884978");
   background-size:cover;
   background-position:center;
   color:white;
   padding:140px 20px 120px;
+}
+
+.hero-content{
+  max-width:950px;
+  margin:auto;
   text-align:center;
 }
 
 .hero h1{
-  font-size:48px;
-  max-width:900px;
-  margin:auto;
+  font-size:46px;
   font-weight:700;
 }
 
 .hero p{
   font-size:20px;
-  margin-top:20px;
+  margin-top:22px;
   color:#E5E7EB;
-  max-width:750px;
-  margin-inline:auto;
 }
 
-.buttons a{
-  display:inline-block;
-  margin:30px 10px 0;
-  padding:16px 34px;
-  border-radius:10px;
-  text-decoration:none;
+.hero strong{
+  color:#93C5FD;
   font-weight:500;
 }
 
-.btn-primary{
-  background:var(--primary);
+.cta{
+  margin-top:42px;
+}
+
+.cta a{
+  display:inline-block;
+  padding:16px 36px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:500;
+  margin:0 10px;
+}
+
+.primary{
+  background:var(--accent);
   color:white;
 }
 
-.btn-secondary{
+.secondary{
   border:2px solid white;
   color:white;
 }
 
 section{
-  padding:100px 20px;
+  padding:110px 20px;
 }
 
 .container{
@@ -122,49 +134,92 @@ section{
 }
 
 h2{
-  text-align:center;
   font-size:36px;
   margin-bottom:24px;
+  text-align:center;
 }
 
-.features{
+.subtitle{
+  max-width:780px;
+  margin:0 auto 70px;
+  text-align:center;
+  color:var(--muted);
+  font-size:18px;
+}
+
+.grid{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:40px;
-  margin-top:60px;
+  gap:42px;
 }
 
-.feature{
+.card{
   background:white;
-  padding:36px;
-  border-radius:16px;
-  text-align:center;
-  box-shadow:0 20px 40px rgba(0,0,0,.08);
+  padding:42px;
+  border-radius:18px;
+  box-shadow:0 30px 60px rgba(0,0,0,.08);
 }
 
-.feature i{
-  font-size:36px;
-  color:var(--primary);
-  margin-bottom:18px;
+.card h3{
+  margin-bottom:14px;
+  font-size:20px;
+}
+
+.card p{
+  color:#475569;
+}
+
+.process-step{
+  display:flex;
+  gap:26px;
+  margin-bottom:36px;
+}
+
+.step-number{
+  font-size:24px;
+  font-weight:600;
+  color:var(--accent);
+}
+
+.testimonials{
+  background:#0F172A;
+  color:white;
+}
+
+.testimonial{
+  background:#020617;
+  padding:38px;
+  border-radius:16px;
+}
+
+.testimonial p{
+  color:#CBD5F5;
+  font-style:italic;
+}
+
+.testimonial strong{
+  display:block;
+  margin-top:18px;
+  font-weight:500;
 }
 
 .pricing{
-  background:#0F1E46;
-  color:white;
-  border-radius:20px;
+  background:#EFF6FF;
+  border-radius:22px;
   padding:70px;
   text-align:center;
 }
 
 .price{
-  font-size:46px;
+  font-size:42px;
   margin:24px 0;
+  color:var(--primary);
 }
 
 footer{
-  background:#0F1E46;
+  background:#020617;
   color:#94A3B8;
-  padding:50px;
+  padding:50px 20px;
   text-align:center;
 }
 
@@ -175,7 +230,7 @@ footer{
 <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
 <script>
 document.addEventListener("DOMContentLoaded",()=>{
-  AOS.init({duration:900,once:true,easing:"ease-out-cubic"});
+  AOS.init({duration:1000,once:true,easing:"ease-out-cubic"});
 });
 
 function switchLang(lang){
@@ -189,7 +244,7 @@ function switchLang(lang){
 
 <nav>
   <div class="nav-container">
-    <div class="logo">SUPPLIERCHECK</div>
+    <div class="logo">Supplier<span>Check</span></div>
     <div class="lang-switch">
       <button onclick="switchLang('es')">ES</button>
       <button onclick="switchLang('en')">EN</button>
@@ -197,70 +252,117 @@ function switchLang(lang){
   </div>
 </nav>
 
-<section class="hero" data-aos="fade-up">
-  <div class="lang lang-es active">
-    <h1>Evaluación independiente de proveedores basada en criterio profesional</h1>
-    <p>Apoyo a decisiones empresarias críticas donde el proveedor elegido impacta en resultados, riesgos y continuidad operativa.</p>
-    <div class="buttons">
-      <a class="btn-primary" href="mailto:consultas@suppliercheck.com">Solicitar evaluación</a>
-      <a class="btn-secondary" href="#servicio">Cómo funciona</a>
-    </div>
-  </div>
+<section class="hero">
+<div class="hero-content lang lang-es active" data-aos="fade-up">
+<h1>Cuando un proveedor falla,<br>la decisión original ya era el problema</h1>
+<p>SupplierCheck brinda <strong>evaluaciones independientes de proveedores</strong> para empresas que necesitan decidir con criterio, información y contexto antes de avanzar.</p>
+<div class="cta">
+<a href="#proceso" class="primary">Cómo trabajamos</a>
+<a href="#contacto" class="secondary">Solicitar evaluación</a>
+</div>
+</div>
 
-  <div class="lang lang-en">
-    <h1>Independent supplier evaluation based on professional judgment</h1>
-    <p>Decision support for business situations where supplier choice affects risk, performance and continuity.</p>
-    <div class="buttons">
-      <a class="btn-primary" href="mailto:consultas@suppliercheck.com">Request evaluation</a>
-      <a class="btn-secondary" href="#servicio">How it works</a>
-    </div>
-  </div>
-</section>
-
-<section id="servicio">
-<div class="container">
-<h2 data-aos="fade-up">Cómo se realiza la evaluación</h2>
-
-<div class="features">
-  <div class="feature" data-aos="fade-up" data-aos-delay="0">
-    <i class="fas fa-search"></i>
-    <h3>Análisis de antecedentes</h3>
-    <p>Revisión contextual de consistencia, señales de alerta y credibilidad.</p>
-  </div>
-
-  <div class="feature" data-aos="fade-up" data-aos-delay="100">
-    <i class="fas fa-exclamation-triangle"></i>
-    <h3>Evaluación de riesgos</h3>
-    <p>Identificación de riesgos comerciales, operativos y financieros.</p>
-  </div>
-
-  <div class="feature" data-aos="fade-up" data-aos-delay="200">
-    <i class="fas fa-chart-line"></i>
-    <h3>Comparación de mercado</h3>
-    <p>Validación frente a alternativas razonables cuando corresponde.</p>
-  </div>
-
-  <div class="feature" data-aos="fade-up" data-aos-delay="300">
-    <i class="fas fa-check-circle"></i>
-    <h3>Conclusión profesional</h3>
-    <p>Recomendación clara para decisión go / no-go.</p>
-  </div>
+<div class="hero-content lang lang-en" data-aos="fade-up">
+<h1>When a supplier fails,<br>the original decision was the real risk</h1>
+<p>SupplierCheck provides <strong>independent supplier due diligence</strong> for organizations that require informed, defensible decisions.</p>
+<div class="cta">
+<a href="#process" class="primary">Our process</a>
+<a href="#contact" class="secondary">Request evaluation</a>
 </div>
 </div>
 </section>
 
 <section>
 <div class="container">
+<h2 data-aos="fade-up">Qué evaluamos</h2>
+<p class="subtitle" data-aos="fade-up" data-aos-delay="100">
+No verificamos datos aislados. Analizamos coherencia, señales de riesgo y consistencia operativa.
+</p>
+
+<div class="grid">
+<div class="card" data-aos="fade-up">
+<h3>Credibilidad comercial</h3>
+<p>Coherencia entre discurso, antecedentes, estructura y mercado objetivo.</p>
+</div>
+
+<div class="card" data-aos="fade-up" data-aos-delay="100">
+<h3>Riesgo operativo</h3>
+<p>Capacidad real de cumplir lo prometido en tiempo, escala y calidad.</p>
+</div>
+
+<div class="card" data-aos="fade-up" data-aos-delay="200">
+<h3>Exposición financiera y legal</h3>
+<p>Indicadores indirectos de fragilidad, informalidad o contingencias.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="proceso">
+<div class="container">
+<h2 data-aos="fade-up">Nuestro enfoque</h2>
+
+<div class="process-step" data-aos="fade-up">
+<div class="step-number">01</div>
+<p>Comprensión del contexto, industria y objetivo del proveedor evaluado.</p>
+</div>
+
+<div class="process-step" data-aos="fade-up" data-aos-delay="100">
+<div class="step-number">02</div>
+<p>Análisis crítico de antecedentes, señales de alerta y consistencia.</p>
+</div>
+
+<div class="process-step" data-aos="fade-up" data-aos-delay="200">
+<div class="step-number">03</div>
+<p>Evaluación comparativa cuando el contexto lo permite.</p>
+</div>
+
+<div class="process-step" data-aos="fade-up" data-aos-delay="300">
+<div class="step-number">04</div>
+<p>Informe claro con conclusión profesional para decisión go / no-go.</p>
+</div>
+</div>
+</section>
+
+<section class="testimonials">
+<div class="container">
+<h2 data-aos="fade-up">Experiencias de clientes</h2>
+
+<div class="grid">
+<div class="testimonial" data-aos="fade-up">
+<p>“La evaluación nos permitió detectar inconsistencias que habríamos pasado por alto. Evitó una decisión costosa.”</p>
+<strong>Director de Compras · Industria Alimentaria</strong>
+</div>
+
+<div class="testimonial" data-aos="fade-up" data-aos-delay="100">
+<p>“No es un informe genérico. Es criterio aplicado al contexto real.”</p>
+<strong>CEO · Empresa de Importación</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contacto">
+<div class="container">
 <div class="pricing" data-aos="zoom-in">
-<h2>Honorarios</h2>
+<h2>Honorarios y alcance</h2>
+<p>
+Cada evaluación tiene un valor de referencia de <strong>USD 120</strong>.<br>
+Incluye análisis independiente, informe profesional y conclusión ejecutiva.
+</p>
 <div class="price">USD 120</div>
-<p>Informe independiente · Entrega típica en 72 horas</p>
+<p>
+Formas de pago disponibles: transferencia, PayPal o cripto.<br>
+Entrega habitual: 48–72 horas hábiles.
+</p>
+<br>
+<a href="mailto:consultas@suppliercheck.com" class="primary">Solicitar evaluación</a>
 </div>
 </div>
 </section>
 
 <footer>
-SupplierCheck · Independent Supplier Evaluation · Professional Use
+SupplierCheck · Independent Supplier Due Diligence · Professional Use Only
 </footer>
 
 </body>
